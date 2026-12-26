@@ -1,0 +1,41 @@
+-- Drop the table if it already exists
+DROP TABLE IF EXISTS sales3;
+
+-- Create the table
+CREATE TABLE sales3 (
+    id SERIAL PRIMARY KEY,
+    salesperson VARCHAR(50),
+    region VARCHAR(20),
+    sales_amount INT
+);
+
+SELECT* FROM SALES3;
+
+-- Insert sample data into the table
+INSERT INTO sales3 (salesperson, region, sales_amount) VALUES
+('Anil', 'East', 5000),
+('Sachin', 'West', 6000),
+('Sejal', 'East', 5000),
+('Vikas', 'West', 7000),
+('Shadab', 'East', 8000),
+('Veena', 'East', 8000);
+
+
+--3) RANKING WINDOW FUNCTION
+
+--RANK() FUNCTION
+SELECT SALESPERSON, REGION, SALES_AMOUNT,
+	RANK() OVER(PARTITION BY REGION ORDER BY SALES_AMOUNT DESC) AS RANK
+FROM SALES3;
+
+
+--DENSE_RANK FUNCTION
+SELECT SALESPERSON, REGION, SALES_AMOUNT,
+	DENSE_RANK() OVER(PARTITION BY REGION ORDER BY SALES_AMOUNT) AS RANK
+FROM SALES3;
+
+
+--ROW_NUMBER FUNCTION
+SELECT SALESPERSON, REGION, SALES_AMOUNT,
+	ROW_NUMBER() OVER(PARTITION BY REGION ORDER BY SALES_AMOUNT) AS ROW_NUMBER
+FROM SALES3;
